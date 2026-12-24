@@ -23,7 +23,8 @@ const app = new App({
       // Acknowledge command request
       await ack();
 
-      await say(`<@${command.user}> has attempted to escape, but they have failed.`);
+      await say(`TESTING TESTED TESTS`);
+      //<@${command.user}> has attempted to escape, but they have failed.
     })
 
     await app.start(process.env.PORT || 3000);
