@@ -1,5 +1,5 @@
-import { App } from '@slack/bolt';
-import { config } from 'dotenv';
+import { App } from "@slack/bolt";
+import { config } from "dotenv";
 
 config();
 
@@ -11,19 +11,19 @@ const app = new App({
 (async () => {
     app.event('member_joined_channel', async ({ event, say }) => {
         if (event.channel === process.env.CHANNEL_ID) {
-            await say(`<@${event.user}>` +  ' is our new subject, say hello');
+            await say(`<@${event.user}> is our new subject, say hello`);
         }
     })
 
     app.message("Free me", async ({ message, say }) => {
-        await say('No');
+        await say(`No`);
     })
 
     app.command('/escape', async ({ command, ack, say }) => {
       // Acknowledge command request
       await ack();
 
-      await say(`<@${command.user}>` +  'has attempted to escape, but they have failed.');
+      await say(`<@${command.user}> +  has attempted to escape, but they have failed.`);
     })
 
     await app.start(process.env.PORT || 3000);
