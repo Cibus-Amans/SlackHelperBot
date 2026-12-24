@@ -15,7 +15,7 @@ const app = new App({
         }
     })
 
-    app.message('Free me', async ({ message, say }) => {
+    app.message("Free me", async ({ message, say }) => {
         await say('No');
     })
 
